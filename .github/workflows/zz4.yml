@@ -1,0 +1,10 @@
+name: zz4
+on:
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NEON: ${{ secrets.NEON_API_KEY }}
+        run: echo "len=${#NEON}"
